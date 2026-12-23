@@ -445,7 +445,7 @@
     <span class="corner-ornament bl">🎉</span>
     <span class="corner-ornament br">🌟</span>
     <div class="question-title">When is my birthday?</div>
-    <div class="date-dropdowns">
+    <div class="date-dropdowns" id="bdayBox">
       <select id="bdayDay"></select>
       <select id="bdayMonth">
         <option value="January">January</option>
@@ -597,9 +597,22 @@
     yearSelect.appendChild(opt);
   }
 
-  // Page 3: Birthday
+  // Page 3: Birthday (August 10, 2010 only)
+  const monthSelect = document.getElementById('bdayMonth');
+  const bdayBox = document.getElementById('bdayBox');
+
   document.getElementById('bdayBtn').addEventListener('click', () => {
-    showPage('page4', 'page-4', ['🧡', '🌅', '🌼', '✨', '🍊', '💛'], 24);
+    const isAugust = monthSelect.value === 'August';
+    const isTen = Number(daySelect.value) === 10;
+    const is2010 = Number(yearSelect.value) === 2010;
+
+    if (isAugust && isTen && is2010) {
+      showPage('page4', 'page-4', ['🧡', '🌅', '🌼', '✨', '🍊', '💛'], 24);
+    } else {
+      bdayBox.classList.remove('shake');
+      void bdayBox.offsetWidth;
+      bdayBox.classList.add('shake');
+    }
   });
 
   // Page 4: Favorite color (Orange)
